@@ -1,0 +1,181 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>EDGE_CARD_12-3-26</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+/* Layout: one narrow scanning column. Summary strip on top, then sorted tables per market; each row leads with edge and grade. */
+:root {
+  --bg: #f5f7f6;
+  --surface: #ffffff;
+  --fg: #14201b;
+  --muted: #5d6b65;
+  --line: #dbe2de;
+  --accent: #0b6b4f;
+  --good: #0b7a4b;
+  --good-bg: #dff3e8;
+  --mid: #8a6100;
+  --mid-bg: #fbefc9;
+  --under: #a3321f;
+  --under-bg: #fbe3de;
+  --over: #0b6b4f;
+  --over-bg: #dff3e8;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-num: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1512; --surface: #151f1b; --fg: #e6eee9; --muted: #92a39b; --line: #25332d;
+    --accent: #4cc79a; --good: #5fd9a0; --good-bg: #17382b; --mid: #e3b94d; --mid-bg: #3a3014;
+    --under: #f09a8a; --under-bg: #3d1f19; --over: #5fd9a0; --over-bg: #17382b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1512; --surface: #151f1b; --fg: #e6eee9; --muted: #92a39b; --line: #25332d;
+  --accent: #4cc79a; --good: #5fd9a0; --good-bg: #17382b; --mid: #e3b94d; --mid-bg: #3a3014;
+  --under: #f09a8a; --under-bg: #3d1f19; --over: #5fd9a0; --over-bg: #17382b;
+  color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body);
+  padding-block: 20px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header { display: flex; flex-direction: column; gap: 6px; }
+h1 { font-family: var(--font-head); font-size: 1.9rem; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.sub { color: var(--muted); font-size: 0.9rem; margin: 0; max-width: 65ch; }
+h2 { font-family: var(--font-head); font-size: 1.15rem; margin: 0; }
+.sechead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.sechead span { color: var(--muted); font-size: 0.8rem; }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.sum { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; min-width: 0; }
+.sum h3 { margin: 0 0 6px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+.sum p { margin: 0; font-size: 0.9rem; line-height: 1.5; }
+.sum b { font-weight: 600; }
+.market { margin-bottom: 18px; }
+.market h3 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 6px; font-weight: 600; }
+.tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.edge { font-family: var(--font-num); font-weight: 600; font-variant-numeric: tabular-nums; }
+.grade { display: inline-block; min-width: 2.2em; text-align: center; padding: 2px 6px; border-radius: 4px; font-family: var(--font-num); font-size: 0.8rem; font-weight: 600; background: var(--good-bg); color: var(--good); }
+.pick { font-weight: 600; }
+.game { color: var(--muted); font-size: 0.8rem; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+.tag.over { background: var(--over-bg); color: var(--over); }
+.tag.under { background: var(--under-bg); color: var(--under); }
+.flag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem; font-weight: 600; background: var(--mid-bg); color: var(--mid); margin-left: 6px; }
+.bar { position: relative; height: 6px; width: 70px; background: var(--line); border-radius: 3px; display: inline-block; vertical-align: middle; margin-left: 8px; }
+.bar i { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 3px; }
+.note { color: var(--muted); font-size: 0.8rem; line-height: 1.55; max-width: 70ch; margin: 0; }
+.note b { color: var(--fg); font-weight: 600; }
+footer { border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>EDGE_CARD_12-3-26</h1>
+    <p class="sub">Thursday, Dec 3, 2026. Action Network projections: NCAAB over 7% edge, NBA props at 20% or higher. Sorted by edge, then grade.</p>
+  </header>
+
+  <section class="summary" aria-label="Summary">
+    <div class="sum">
+      <h3>NCAAB</h3>
+      <p><b>Utah Tech</b> -5.5 is the one spread play over 7%, and it also clears on the moneyline. Two Overs: <b>N. Illinois / Green Bay</b> and <b>Utah Valley / LBSU</b>. Two large moneyline edges, <b>CS Bakersfield</b> and <b>Sac State</b>, come with data flags.</p>
+    </div>
+    <div class="sum">
+      <h3>NBA props</h3>
+      <p>Only <b>2</b> props reach 20%: <b>Nurkic Under 6.5 ast</b> (32.9%) and <b>T. Young Under 16.5 pts</b> (22.4%). The next best is 17.8%.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sechead"><h2>College basketball</h2><span>Edge over 7%</span></div>
+
+    <div class="market">
+      <h3>Spread</h3>
+      <div class="tablewrap"><table id="t-spread"></table></div>
+    </div>
+    <div class="market">
+      <h3>Total</h3>
+      <div class="tablewrap"><table id="t-total"></table></div>
+    </div>
+    <div class="market">
+      <h3>Moneyline</h3>
+      <div class="tablewrap"><table id="t-ml"></table></div>
+    </div>
+    <p class="note"><b>Data flags.</b> UCSB / CS Bakersfield and Sac State / CS Fullerton have no spread or total projection on the page ("--"), so their large moneyline edges rest on one number and the prices shown look unusual (UCSB spread best price +24.5). Treat them as unconfirmed until the lines settle. The N. Illinois / Green Bay total shows a best price of o122.5, which is not a real market, so use the 141.5 consensus and check your book.</p>
+  </section>
+
+  <section>
+    <div class="sechead">
+      <h2>NBA props</h2>
+      <span>Edge 20% or higher</span>
+    </div>
+    <div class="tablewrap"><table id="t-props"></table></div>
+    <p class="note" style="margin-top:10px">Next best, under the cutoff: A. Dybantsa Over 16.5 pts (17.8%), D. Peterson Under 2.5 stl (16.0%), J. Hayes Under 6.5 rebs (15.6%), D. Mitchell Under 28.5 pts (15.3%).</p>
+  </section>
+
+  <footer>
+    <p class="note"><b>Check before betting.</b> Confirm lineups and injury news, then line shop. Odds shown are the featured price on the page. Props edges this large on low lines can come from a minutes or injury change the model has not priced.</p>
+    <p class="note">Source: Action Network NCAAB Projections and NBA Prop Projections, read Dec 3, 2026. Not financial or betting advice.</p>
+  </footer>
+</div>
+
+<script>
+const spread = [
+  { edge: 7.5, grade: "A-", pick: "Utah Tech", game: "Weber State @ Utah Tech, 8:00 PM", line: "-5.5 cons", best: "-5.5 (+106)" }
+];
+const total = [
+  { edge: 10.2, grade: "A+", pick: "Over", game: "N. Illinois @ Green Bay, 6:30 PM", line: "141.5 cons", model: "147.34", best: "check book", flag: true },
+  { edge: 8.6, grade: "A-", pick: "Over", game: "Utah Valley @ LBSU, 9:00 PM", line: "144.5 cons", model: "149.99", best: "o145.5 (+104)" }
+];
+const ml = [
+  { edge: 27.3, grade: "A+", pick: "CS Bakersfield", game: "UCSB @ CS Bakersfield, 8:30 PM", best: "+441", flag: true },
+  { edge: 19.2, grade: "A+", pick: "Sac State", game: "Sac State @ CS Fullerton, 9:00 PM", best: "+257", flag: true },
+  { edge: 9.3, grade: "A", pick: "Utah Tech", game: "Weber State @ Utah Tech, 8:00 PM", best: "-208" }
+];
+const props = [
+  [32.9, "J. Nurkic", "Under", "Ast", "6.5", "+105", "4.61", "UTA @ POR", "9:00 PM"],
+  [22.4, "T. Young", "Under", "Pts", "16.5", "-106", "14.20", "WAS @ MIA", "6:30 PM"]
+];
+
+const pct = n => n.toFixed(1) + "%";
+const grade = g => '<span class="grade">' + g + '</span>';
+const flag = r => r.flag ? '<span class="flag">verify</span>' : '';
+const pickCell = r => '<span class="pick">' + r.pick + '</span>' + flag(r) + '<br><span class="game">' + r.game + '</span>';
+
+document.getElementById("t-spread").innerHTML =
+  "<thead><tr><th class='num'>Edge</th><th>Grade</th><th>Pick</th><th>Market</th><th>Best price</th></tr></thead><tbody>" +
+  spread.map(r => "<tr><td class='num edge'>" + pct(r.edge) + "</td><td>" + grade(r.grade) + "</td><td>" + pickCell(r) + "</td><td>" + r.line + "</td><td>" + r.best + "</td></tr>").join("") + "</tbody>";
+
+document.getElementById("t-total").innerHTML =
+  "<thead><tr><th class='num'>Edge</th><th>Grade</th><th>Pick</th><th>Market</th><th>Model</th><th>Best price</th></tr></thead><tbody>" +
+  total.map(r => "<tr><td class='num edge'>" + pct(r.edge) + "</td><td>" + grade(r.grade) + "</td><td>" + pickCell(r) + "</td><td>" + r.line + "</td><td>" + r.model + "</td><td>" + r.best + "</td></tr>").join("") + "</tbody>";
+
+document.getElementById("t-ml").innerHTML =
+  "<thead><tr><th class='num'>Edge</th><th>Grade</th><th>Pick</th><th>Best price</th></tr></thead><tbody>" +
+  ml.map(r => "<tr><td class='num edge'>" + pct(r.edge) + "</td><td>" + grade(r.grade) + "</td><td>" + pickCell(r) + "</td><td>" + r.best + "</td></tr>").join("") + "</tbody>";
+
+const maxEdge = 33;
+document.getElementById("t-props").innerHTML =
+  "<thead><tr><th class='num'>Edge</th><th>Player</th><th>Pick</th><th>Stat</th><th class='num'>Line</th><th class='num'>Proj</th><th>Game</th></tr></thead><tbody>" +
+  props.map(p => {
+    const cls = p[2] === "Over" ? "over" : "under";
+    return "<tr><td class='num edge'>" + pct(p[0]) + "<span class='bar' aria-hidden='true'><i style='width:" + Math.round(p[0] / maxEdge * 100) + "%'></i></span></td>" +
+      "<td class='pick'>" + p[1] + "</td>" +
+      "<td><span class='tag " + cls + "'>" + p[2] + "</span></td>" +
+      "<td>" + p[3] + "</td>" +
+      "<td class='num'>" + p[4] + " (" + p[5] + ")</td>" +
+      "<td class='num'>" + p[6] + "</td>" +
+      "<td>" + p[7] + "<br><span class='game'>" + p[8] + "</span></td></tr>";
+  }).join("") + "</tbody>";
+</script>
+
+</body></html>
